@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from pyproj import Transformer
 from rasterio.windows import from_bounds
 
-arquivo = "Arquivos dos relevos/rasters_COP30/output_hh - Copia.tif"
+arquivo = "../Arquivos-dos-relevos/rasters_COP30/output_hh - Copia.tif"
 
 # Limites geográficos do recorte
 oeste = -43.4065

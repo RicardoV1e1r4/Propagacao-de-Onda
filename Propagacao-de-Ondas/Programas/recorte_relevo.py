@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from rasterio.windows import from_bounds
 
 # Arquivo de entrada
-arquivo = "Arquivos dos relevos/rasters_COP30/output_hh - Copia.tif"
+arquivo = "../Arquivos-dos-relevos/rasters_COP30/output_hh - Copia.tif"
 
 # Limites geográficos do recorte
 oeste = -43.4065 # -43.189
