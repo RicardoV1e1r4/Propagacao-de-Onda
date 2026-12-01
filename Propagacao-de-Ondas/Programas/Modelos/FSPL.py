@@ -7,7 +7,7 @@ def modelo_espaco_livre(Pt, Gt, Gr, f, d, c=3e8, em_db=False):
     O cálculo é feito em linha reta entre o transmissor e o receptor.
 
     Parâmetros:
-        Pt: potência transmitida (W, ou dBW se em_db=True)
+        Pt: potência transmitida (W, ou dBW/dBm se em_db=True)
         Gt: ganho da antena transmissora (linear, ou dBi se em_db=True)
         Gr: ganho da antena receptora (linear, ou dBi se em_db=True)
         f: frequência (MHz), sem a potência de 10 (ex.: 1800 para 1800 MHz)
@@ -16,7 +16,8 @@ def modelo_espaco_livre(Pt, Gt, Gr, f, d, c=3e8, em_db=False):
         em_db: se True, Pt, Gt e Gr são recebidos em dB; se False, em linear
 
     Retorna:
-        Pr_db: potência recebida (dBW), com o mesmo formato de d
+        Pr_db: potência recebida, com o mesmo formato de d. Em dBW se
+            em_db=False; se em_db=True, na mesma unidade de Pt (dBW ou dBm)
     """
     d = np.asarray(d, dtype=float)
     if np.any(d <= 0):
@@ -39,5 +40,5 @@ def modelo_espaco_livre(Pt, Gt, Gr, f, d, c=3e8, em_db=False):
 
 
 if __name__ == "__main__":
-    Pr_db = modelo_espaco_livre(Pt=1, Gt=10, Gr=1e-12, f=1800, d=0.3)
+    Pr_db = modelo_espaco_livre(Pt=1, Gt=10, Gr=10, f=1800, d=0.3)
     print(f"Potência recebida: {Pr_db:.2f} dBW")
