@@ -1,7 +1,8 @@
 import FSPL as mef
 from zonas_de_Fresnel import zonas_de_fresnel
-import chuva as mch
+import difracao as dfc
 import curvatura as mcu
+import chuva as mch
 
 # Parâmetros do salto 1 (CEFET -> repetidora)
 EIRP = 53  # Potência efetiva irradiada, Pt + Gt (dBm), valor do UISP em Power: Auto
@@ -23,19 +24,24 @@ print(f"Potência recebida = {potencia_recebida:.2f} dBm")
 print(f"UISP = {Pr_uisp:.2f} dBm")
 print(f"Diferença (UISP - analítico) = {Pr_uisp - potencia_recebida:.2f} dB")
 
-# Auditoria 2: Fresnel no obstáculo crítico (dados do perfil do KMZ)
+# Auditoria 2 e 3: Fresnel no obstáculo crítico (dados do perfil do KMZ) e Difração no obstáculo crítico
 d1, d2 = 2.707, 10.828  # Distâncias horizontais até o obstáculo (km)
 solo_A, h_A = 825.8, 50  # Cota do solo e altura da antena no POP (m)
 solo_B, h_B = 2199.5, 10  # Cota do solo e altura da antena na repetidora (m)
 cota_obstaculo = 1050.0  # Cota do obstáculo (m)
 
-R1 = zonas_de_fresnel(f, d1, d2, 1)[0]
+difracao = dfc.parametro_v(cota_obstaculo - (solo_A + h_A), f, d1, d2)
+perda_difracao = dfc.perda_difracao(difracao)
 
-print("\n--- Auditoria 2: Fresnel ---")
-print(f"R1 = {R1:.2f} m (0,6*R1 = {0.6 * R1:.2f} m)")
-print("Critério 0,6*R1:", "ATENDE" if folga >= 0.6 * R1 else "NÃO ATENDE")
+print("\n--- Auditoria 3: Difração ---")
+print(f"Parâmetro de difração = {difracao:.2f}")
+print(f"Perda de difração = {perda_difracao:.2f} dB")
 
-# Auditoria 3: Difração no obstáculo crítico
+# Auditoria 4: Curvatura da Terra
+k = 4 / 3  # Fator k da Terra equivalente
+abaulamento = mcu.abaulamento(d1, d2, k)
+print("\n--- Auditoria 4: Curvatura da Terra ---")
+print(f"Abaulamento da Terra = {abaulamento:.2f} m")
 
 # Auditoria 5: Atenuação por chuva
 alphaH, alphaV = 1.6815, 1.5647  # Exponentes alfa (ITU-R P.838-3)
